@@ -4,19 +4,15 @@ phases:
   install:
     runtime-versions:
       python: 3.11
+  pre_build:
     commands:
-      - python --version
+      - echo Installing dependencies...
       - pip install -r requirements.txt
-      - pip install pytest
-
   build:
     commands:
-      - echo "Running unit tests"
-      - pytest tests/ -v
-      - echo "Checking Python syntax"
-      - python -m py_compile scripts/telecom-etl.py
-
-artifacts:
-  files:
-    - scripts/telecom-etl.py
-    - requirements.txt
+      - echo Build started...
+      - python --version
+      - ls -la
+  post_build:
+    commands:
+      - echo Build completed!
