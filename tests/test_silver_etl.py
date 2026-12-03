@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
 
-ETL_FILE = ROOT_DIR / "scripts" / "telecom-etl.py"
+ETL_FILE = ROOT_DIR / "script" / "telecom-etl.py"
 
 
 def load_etl_script():
