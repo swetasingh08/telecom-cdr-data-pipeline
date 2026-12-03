@@ -1,0 +1,69 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: >
+  CloudFormation template for Telecom CDR ETL pipeline.
+  Creates an AWS Glue job for Bronze to Silver processing.
+
+Parameters:
+
+  S3Bucket:
+    Type: String
+    Default: etail-team-project-komal-2026
+    Description: S3 bucket containing telecom pipeline data.
+
+  GlueJobRole:
+    Type: String
+    Description: ARN of the IAM role used by AWS Glue.
+    # Supply the existing Glue execution role ARN during deployment.
+
+Resources:
+
+  TelecomSilverETLJob:
+    Type: AWS::Glue::Job
+
+    Properties:
+      Name: telecom-silver-etl
+
+      Description: >
+        Cleans telecom CDR data, validates records,
+        joins customer and tower master data,
+        and writes Silver Parquet datasets.
+
+      Role: !Ref GlueJobRole
+
+      GlueVersion: '4.0'
+
+      WorkerType: G.1X
+
+      NumberOfWorkers: 2
+
+      Command:
+        Name: glueetl
+        ScriptLocation: !Sub
+          - 's3://${Bucket}/script/telecom-etl.py'
+          - Bucket: !Ref S3Bucket
+        PythonVersion: '3'
+
+      DefaultArguments:
+        '--job-language': python
+        '--enable-metrics': 'true'
+        '--enable-continuous-cloudwatch-log': 'true'
+        '--enable-spark-ui': 'true'
+        '--job-bookmark-option': job-bookmark-disable
+
+      ExecutionProperty:
+        MaxConcurrentRuns: 1
+
+      MaxRetries: 0
+
+      Timeout: 60
+
+Outputs:
+
+  GlueJobName:
+    Description: Name of the deployed Glue ETL job.
+    Value: !Ref TelecomSilverETLJob
+
+  GlueJobArn:
+    Description: ARN of the deployed Glue ETL job.
+    Value: !GetAtt TelecomSilverETLJob.Arn
