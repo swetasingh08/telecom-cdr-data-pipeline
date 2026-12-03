@@ -26,7 +26,7 @@ from pathlib import Path
 # CONFIGURATION
 # ============================================================
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parent.parent
 
 ETL_FILE = ROOT_DIR / "script" / "telecom-etl.py"
 
