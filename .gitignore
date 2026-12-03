@@ -1,0 +1,38 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# DuckDB local warehouse
+*.duckdb
+*.duckdb.wal
+
+# Environment variables and credentials
+.env
+.env.*
+.aws/
+credentials
+config
+
+# AWS generated logs
+*.log
+logs/
+
+# Generated reports - review before committing
+
+
+# Generated data files
+
+*.parquet
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

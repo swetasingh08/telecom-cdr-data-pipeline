@@ -1,0 +1,5 @@
+phone_number,customer_name,total_calls,total_duration_seconds,total_revenue
+9876543210,Mayank,2,120.0,2.4
+9988776655,Rahul,1,180.0,3.6
+9000000001,Neha,1,60.0,1.2
+9123456780,Anita,1,300.0,6.0

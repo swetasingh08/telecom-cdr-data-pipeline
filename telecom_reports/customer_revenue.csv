@@ -1,0 +1,5 @@
+customer_key,phone_number,customer_name,plan_type,total_revenue
+2,9123456780,Anita,PREPAID_199,6.0
+4,9988776655,Rahul,VAT_799,3.6
+3,9876543210,Mayank,VAT_499,2.4
+1,9000000001,Neha,POSTPAID_999,1.2

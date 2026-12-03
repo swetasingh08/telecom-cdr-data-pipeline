@@ -1,0 +1,4 @@
+call_type,call_category,total_calls,total_duration_seconds,total_duration_minutes,total_revenue,avg_duration_seconds
+LOCAL,Other,2,180.0,3.0,3.6,90.0
+INT,International,2,480.0,8.0,9.6,240.0
+STD,Other,1,0.0,0.0,0.0,0.0

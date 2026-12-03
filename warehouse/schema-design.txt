@@ -1,0 +1,57 @@
+STAR-SCHEMA
+    DIM_CUSTOMER {
+        int customer_key PK
+        string phone_number
+        string customer_name
+        string plan_type
+    }
+    DIM_TOWER {
+        int tower_key PK
+        string tower_id
+        string tower_region
+        string tower_city
+    }
+    DIM_DATE {
+        int date_key PK
+        date full_date
+        smallint day
+        smallint month
+        string month_name
+        smallint quarter
+        smallint year
+        string day_name
+        smallint weekend_flag
+    }
+    DIM_TIME {
+        int time_key PK
+        smallint hour
+        smallint minute
+        smallint second
+        string day_period
+    }
+    DIM_CALL_TYPE {
+        int call_type_key PK
+        string call_type
+        string call_category
+    }
+    FACT_CALLS {
+        string call_id PK
+        int customer_key FK
+        int tower_key FK
+        int date_key FK
+        int time_key FK
+        int call_type_key FK
+        string caller
+        string receiver
+        bigint duration_seconds
+        decimal_12_2 revenue
+        smallint is_international
+        timestamp call_timestamp
+        timestamp processing_timestamp
+    }
+
+    FACT_CALLS ||--|{ DIM_CUSTOMER : references
+    FACT_CALLS ||--|{ DIM_TOWER : references
+    FACT_CALLS ||--|{ DIM_DATE : references
+    FACT_CALLS ||--|{ DIM_TIME : references
+    FACT_CALLS ||--|{ DIM_CALL_TYPE : references 
