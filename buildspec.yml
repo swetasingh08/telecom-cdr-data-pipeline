@@ -5,7 +5,6 @@ phases:
   install:
     runtime-versions:
       python: 3.11
-
     commands:
       - python --version
       - pip install -r requirements.txt
@@ -19,15 +18,19 @@ phases:
       - echo "Running Gold Warehouse tests"
       - pytest tests/test_gold_etl.py -v
 
-      - echo "Checking Python syntax"
-      - python -m py_compile scripts/telecom-etl.py
+      - echo "Checking ETL script syntax"
+      - python -m py_compile script/telecom-etl.py
+
+      - echo "Checking Warehouse script syntax"
+      - python -m py_compile script/telecom-warehouse.py
 
   post_build:
     commands:
-      - echo "All validation stages completed successfully"
+      - echo "Build validation phase completed"
 
 artifacts:
   files:
-    - scripts/telecom-etl.py
+    - script/telecom-etl.py
+    - script/telecom-warehouse.py
     - requirements.txt
     - glue-stack.yaml
