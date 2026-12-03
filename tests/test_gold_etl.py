@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent
 
 WAREHOUSE_FILE = (
-    ROOT_DIR / "scripts" / "telecom-warehouse.py"
+    ROOT_DIR / "script" / "telecom-warehouse.py"
 )
 
 
