@@ -1,18 +1,33 @@
 version: 0.2
 
 phases:
+
   install:
     runtime-versions:
       python: 3.11
-  pre_build:
+
     commands:
-      - echo Installing dependencies...
+      - python --version
       - pip install -r requirements.txt
+      - pip install pytest
+
   build:
     commands:
-      - echo Build started...
-      - python --version
-      - ls -la
+      - echo "Running Silver ETL tests"
+      - pytest tests/test_silver_etl.py -v
+
+      - echo "Running Gold Warehouse tests"
+      - pytest tests/test_gold_etl.py -v
+
+      - echo "Checking Python syntax"
+      - python -m py_compile scripts/telecom-etl.py
+
   post_build:
     commands:
-      - echo Build completed!
+      - echo "All validation stages completed successfully"
+
+artifacts:
+  files:
+    - scripts/telecom-etl.py
+    - requirements.txt
+    - glue-stack.yaml
