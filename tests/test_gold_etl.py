@@ -28,7 +28,7 @@ from pathlib import Path
 # CONFIGURATION
 # ============================================================
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parent.parent
 
 WAREHOUSE_FILE = (
     ROOT_DIR / "script" / "telecom-warehouse.py"
