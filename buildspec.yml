@@ -1,0 +1,22 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - python --version
+      - pip install -r requirements.txt
+      - pip install pytest
+
+  build:
+    commands:
+      - echo "Running unit tests"
+      - pytest tests/ -v
+      - echo "Checking Python syntax"
+      - python -m py_compile scripts/telecom-etl.py
+
+artifacts:
+  files:
+    - scripts/telecom-etl.py
+    - requirements.txt
