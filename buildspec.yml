@@ -53,7 +53,7 @@ phases:
 
       - echo "Deploying test Glue job using CloudFormation"
 
-      - aws cloudformation deploy --template-file glue-stack.yaml --stack-name telecom-cdr-cicd-test --parameter-overrides S3Bucket=etail-team-project-komal-2026 GlueJobRoleArn=$GLUE_JOB_ROLE_ARN --no-fail-on-empty-changeset
+      - aws cloudformation deploy --template-file glue-stack.yaml --stack-name telecom-cdr-cicd-test --parameter-overrides S3Bucket=etail-team-project-komal-2026 GlueJobRoleArn=arn:aws:iam::423276672776:role/RetailGlueExecutionRole --no-fail-on-empty-changeset
 
       - echo "CloudFormation deployment completed"
 
