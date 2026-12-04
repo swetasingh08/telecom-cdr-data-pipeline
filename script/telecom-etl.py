@@ -34,7 +34,7 @@ SILVER_TARGET = f"s3://{BUCKET_NAME}/silver/cdr_cleaned/"
 REJECTED_TARGET = f"s3://{BUCKET_NAME}/silver/rejected_records/"
 
 PHONE_REGEX = r"^[0-9]{10}$"
-REVENUE_PER_SEC = 0.02
+REVENUE_PER_SEC = 0.025
 
 
 # =============================================================================
