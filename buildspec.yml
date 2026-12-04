@@ -2,31 +2,60 @@ version: 0.2
 
 phases:
 
+  # ==========================================
+  # 1. INSTALL DEPENDENCIES
+  # ==========================================
   install:
     runtime-versions:
       python: 3.11
+
     commands:
+      - echo "Installing Python dependencies"
       - python --version
       - pip install -r requirements.txt
       - pip install pytest
 
+  # ==========================================
+  # 2. RUN TESTS AND VALIDATE SCRIPTS
+  # ==========================================
   build:
     commands:
+
       - echo "Running Silver ETL tests"
       - pytest tests/test_silver_etl.py -v
 
       - echo "Running Gold Warehouse tests"
       - pytest tests/test_gold_etl.py -v
 
-      - echo "Checking ETL script syntax"
+      - echo "Checking Silver ETL script syntax"
       - python -m py_compile script/telecom-etl.py
 
       - echo "Checking Warehouse script syntax"
       - python -m py_compile script/telecom-warehouse.py
 
+      - echo "All tests and validations passed"
+
+  # ==========================================
+  # 3. UPLOAD SCRIPTS AND DEPLOY CLOUDFORMATION
+  # ==========================================
   post_build:
     commands:
-      - echo "Build validation phase completed"
+
+      - echo "Uploading updated scripts to S3"
+
+      - aws s3 cp script/telecom-etl.py s3://etail-team-project-komal-2026/artifacts/latest/telecom-etl.py
+
+      - aws s3 cp script/telecom-warehouse.py s3://etail-team-project-komal-2026/artifacts/latest/telecom-warehouse.py
+
+      - echo "Verifying uploaded scripts"
+
+      - aws s3 ls s3://etail-team-project-komal-2026/artifacts/latest/
+
+      - echo "Deploying test Glue job using CloudFormation"
+
+      - aws cloudformation deploy --template-file glue-stack.yaml --stack-name telecom-cdr-cicd-test --parameter-overrides S3Bucket=etail-team-project-komal-2026 GlueJobRoleArn=$GLUE_JOB_ROLE_ARN --no-fail-on-empty-changeset
+
+      - echo "CloudFormation deployment completed"
 
 artifacts:
   files:
