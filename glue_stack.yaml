@@ -1,56 +1,62 @@
 AWSTemplateFormatVersion: '2010-09-09'
 
 Description: >
-  CloudFormation template for Telecom CDR ETL pipeline.
-  Creates an AWS Glue job for Bronze to Silver processing.
+  CloudFormation template for Telecom CDR CI/CD testing.
+  Creates a separate AWS Glue job without modifying
+  the original Telecom ETL job.
+
+# ==========================================
+# PARAMETERS
+# ==========================================
 
 Parameters:
 
   S3Bucket:
     Type: String
     Default: etail-team-project-komal-2026
-    Description: S3 bucket containing telecom pipeline data.
+    Description: S3 bucket containing Telecom CDR datasets and scripts.
 
-  GlueJobRole:
+  GlueJobRoleArn:
     Type: String
-    Description: ARN of the IAM role used by AWS Glue.
-    # Supply the existing Glue execution role ARN during deployment.
+    Description: ARN of the existing AWS Glue execution IAM role.
+
+# ==========================================
+# RESOURCES
+# ==========================================
 
 Resources:
 
-  TelecomSilverETLJob:
+  TelecomSilverETLTestJob:
+
     Type: AWS::Glue::Job
 
     Properties:
-      Name: telecom-silver-etl
+
+      # Separate test job name
+      Name: telecom-silver-etl-cicd-test
 
       Description: >
-        Cleans telecom CDR data, validates records,
-        joins customer and tower master data,
-        and writes Silver Parquet datasets.
+        CI/CD test deployment of Telecom CDR Bronze to Silver ETL.
 
-      Role: !Ref GlueJobRole
+      # Existing Glue execution role
+      Role: !Ref GlueJobRoleArn
 
+      # Glue version
       GlueVersion: '4.0'
 
-      WorkerType: G.1X
-
-      NumberOfWorkers: 2
-
+      # Glue Spark ETL configuration
       Command:
         Name: glueetl
-        ScriptLocation: !Sub
-          - 's3://${Bucket}/script/telecom-etl.py'
-          - Bucket: !Ref S3Bucket
         PythonVersion: '3'
+        ScriptLocation: !Sub
+          - 's3://${Bucket}/artifacts/latest/telecom-etl.py'
+          - Bucket: !Ref S3Bucket
 
-      DefaultArguments:
-        '--job-language': python
-        '--enable-metrics': 'true'
-        '--enable-continuous-cloudwatch-log': 'true'
-        '--enable-spark-ui': 'true'
-        '--job-bookmark-option': job-bookmark-disable
+      # Worker configuration
+      WorkerType: G.1X
+      NumberOfWorkers: 2
 
+      # Execution settings
       ExecutionProperty:
         MaxConcurrentRuns: 1
 
@@ -58,12 +64,33 @@ Resources:
 
       Timeout: 60
 
+      # Default job arguments
+      DefaultArguments:
+
+        '--job-language': 'python'
+
+        '--job-bookmark-option': 'job-bookmark-disable'
+
+        '--enable-metrics': 'true'
+
+        '--enable-continuous-cloudwatch-log': 'true'
+
+        '--TempDir': !Sub 's3://${S3Bucket}/temp/glue/'
+
+# ==========================================
+# OUTPUTS
+# ==========================================
+
 Outputs:
 
   GlueJobName:
-    Description: Name of the deployed Glue ETL job.
-    Value: !Ref TelecomSilverETLJob
+    Description: Name of the newly created test Glue job.
+    Value: !Ref TelecomSilverETLTestJob
 
   GlueJobArn:
-    Description: ARN of the deployed Glue ETL job.
-    Value: !GetAtt TelecomSilverETLJob.Arn
+    Description: ARN of the test Glue job.
+    Value: !GetAtt TelecomSilverETLTestJob.Arn
+
+  GlueScriptLocation:
+    Description: S3 location of the deployed ETL script.
+    Value: !Sub 's3://${S3Bucket}/artifacts/latest/telecom-etl.py'
