@@ -80,16 +80,14 @@ Resources:
 # ==========================================
 # OUTPUTS
 # ==========================================
-
 Outputs:
-
   GlueJobName:
     Description: Name of the newly created test Glue job.
     Value: !Ref TelecomSilverETLTestJob
 
   GlueJobArn:
     Description: ARN of the test Glue job.
-    Value: !GetAtt TelecomSilverETLTestJob.Arn
+    Value: !Sub 'arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:job/${TelecomSilverETLTestJob}'
 
   GlueScriptLocation:
     Description: S3 location of the deployed ETL script.
